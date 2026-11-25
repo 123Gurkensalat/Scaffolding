@@ -34,12 +34,20 @@
 		"all": false
 	},
     "sidesolidbytype": {
-        "scaffolding-top-*": { "all": false, "up": true },
-        "scaffolding-tb-*": { "all": false, "up": true },
-        "scaffolding-*": { "all": false }
+        "*-top-*": { "all": false, "up": true },
+        "*-tb-*": { "all": false, "up": true },
+        "*": { "all": false }
     },
-    "rainPermeable": true,
-    "lightAbsorption": 0,
+    "rainPermeablebytype": {
+        "*-top-*": false,
+        "*-tb-*": false,
+        "*": true
+    },
+    "lightAbsorptionbytype": {
+        "*-top-*": 16,
+        "*-tb-*": 16,
+        "*": 0
+    },
     "drops": [
 		{ "type": "block", "code": "scaffolding-top-ns", "quantity": { "avg": 1 }  }
 	],
