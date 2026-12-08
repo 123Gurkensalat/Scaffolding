@@ -3,23 +3,29 @@
     "class": "scaffolding:scaffolding",
     "entityClass": "scaffolding:scaffolding",
     "variantgroups": [
-        { "code": "type", "states": ["plain", "tb", "top", "bot"] },
+        { "code": "type", "states": ["bamboo", "wood"] },
+        { "code": "hastop", "states": ["none", "top"] },
+        { "code": "hasbot", "states": ["none", "bot"] },
         { "code": "orientation", "states": ["ns", "we"] }
     ],
     "creativeinventorybytype": {
-        "scaffolding-top-ns": { "general": ["*"] }
+        "scaffolding-{type}-top-none-ns": { "general": ["*"] }
     },
     "shapebytype": {
-        "*-top-ns": { "base": "block/scaffolding/top*", "rotatey": 0 },
-        "*-top-we": { "base": "block/scaffolding/top*", "rotatey": 90 },
-        "*-tb-ns": { "base": "block/scaffolding/tb*", "rotatey": 0 },
-        "*-tb-we": { "base": "block/scaffolding/tb*", "rotatey": 90 },
-        "*-ns": { "base": "block/scaffolding/{type}", "rotatey": 0 },
-        "*-we": { "base": "block/scaffolding/{type}", "rotatey": 90 }
+        "*-ns": { "base": "block/scaffolding/plain", "rotatey": 0, "overlays": [{"base": "block/scaffolding/{hastop}"}, {"base": "block/scaffolding/{hasbot}"}] },
+        "*-we": { "base": "block/scaffolding/plain", "rotatey": 90, "overlays": [{"base": "block/scaffolding/{hastop}"}, {"base": "block/scaffolding/{hasbot}"}] }
     },
-    "textures": {
-        "wood-generic": { "base":"game:block/wood/planks/generic"},
-        "rope": {"base":"game:block/locustnest/stalagmite/rope"}
+    "texturesbytype": {
+        "*-bamboo-*": {
+            "sticks": { "base":"game:block/wood/planks/generic"},
+            "planks": { "base":"game:block/wood/planks/generic"},
+            "rope": {"base":"game:block/locustnest/stalagmite/rope"}
+        },
+        "*-wood-*": {
+            "sticks": { "base":"game:block/wood/planks/generic"},
+            "planks": { "base":"game:block/wood/planks/generic"},
+            "rope": {"base":"game:block/locustnest/stalagmite/rope"}
+        }
     },
     "blockmaterial": "Wood",
     "resistance": 0.25,
@@ -35,22 +41,19 @@
 	},
     "sidesolidbytype": {
         "*-top-*": { "all": false, "up": true },
-        "*-tb-*": { "all": false, "up": true },
         "*": { "all": false }
     },
     "rainPermeablebytype": {
         "*-top-*": false,
-        "*-tb-*": false,
         "*": true
     },
     "lightAbsorptionbytype": {
         "*-top-*": 16,
-        "*-tb-*": 16,
         "*": 0
     },
-    "drops": [
-		{ "type": "block", "code": "scaffolding-top-ns", "quantity": { "avg": 1 }  }
-	],
+    "dropsbytype": {
+        "*-{type}-*": [ { "type": "block", "code": "scaffolding-{type}-top-none-ns", "quantity": { "avg": 1 }  } ]
+    },
     "heldTpIdleAnimation": "holdbothhandslarge",
 	"heldRightReadyAnimation": "heldblockready",
 	"heldTpUseAnimation": "twohandplaceblock",
