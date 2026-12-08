@@ -125,7 +125,7 @@ public static class PlayerPatches
         foreach (var (blockPos, facing, _) in IterateBlocksInRange(entity.Pos, ModConfig.Data(Api).ClimbDistance)) 
         {
             Block block = blockAccessor.GetBlock(blockPos);
-            if (!block?.WildCardMatch("scaffolding-*-*") ?? true) continue;
+            if (!block?.WildCardMatch("scaffolding-*") ?? true) continue;
 
             controls.IsClimbing = true;
             entity.ClimbingIntoFace = facing;
@@ -226,7 +226,7 @@ public static class PlayerPatches
 
             blockAccessor.WalkBlocks(tester.minPos, tester.maxPos, (block, x, y, z) =>
                 {
-                    if (block?.WildCardMatch("scaffolding-*-*") == true)
+                    if (block?.WildCardMatch("scaffolding-*") == true)
                     {
                         tester.CollisionBoxList.Add(block.SelectionBoxes, x, y, z, block);
                     }
@@ -236,7 +236,7 @@ public static class PlayerPatches
         {
             blockAccessor.WalkBlocks(tester.minPos, tester.maxPos, (block, x, y, z) =>
                 {
-                    if (block?.WildCardMatch("scaffolding-*-*") == true)
+                    if (block?.WildCardMatch("scaffolding-*") == true)
                     {
                         tester.CollisionBoxList.Add(block.SelectionBoxes, x, y, z, block);
                     }
