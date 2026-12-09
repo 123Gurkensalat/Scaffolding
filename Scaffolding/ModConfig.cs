@@ -40,11 +40,12 @@ public class ModConfig
             else
             {
                 ServerConfig = new ModConfigData();
+                string json;
                 
                 // try to load excisting data, otherwise keep default data and overwrite file
                 try
                 {
-                    var json = File.ReadAllText(path);
+                    json = File.ReadAllText(path);
                     ServerConfig = JsonSerializer.Deserialize<ModConfigData>(json) ?? new();
                 }
                 catch (System.Exception)
