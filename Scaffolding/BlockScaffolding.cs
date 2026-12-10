@@ -22,8 +22,10 @@ internal class BlockScaffolding : Block
         if (block.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode))
         {
             block.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
-            // TODO avaid update dispatcher, just do it instantly by hand
-            world.BlockAccessor.TriggerNeighbourBlockUpdate(blockSel.Position);
+
+            // update above and below scaffolding
+            UpdateType(blockSel.Position.UpCopy());
+            UpdateType(blockSel.Position.DownCopy());
             return true;
         }
         return false;
