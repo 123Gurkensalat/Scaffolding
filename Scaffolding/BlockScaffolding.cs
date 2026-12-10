@@ -17,10 +17,12 @@ internal class BlockScaffolding : Block
     public override bool TryPlaceBlock(IWorldAccessor world, IPlayer byPlayer, ItemStack itemstack, BlockSelection blockSel, ref string failureCode)
     {
         var (_, maxStabilityPos) = GetMaxStability(blockSel.Position);
-        var block = api.World.GetBlock(GetCode(blockSel.Position, maxStabilityPos, byPlayer));
+        var block = itemstack?.Block as BlockScaffolding;
+        block = world.BlockAccessor.GetBlock(block.GetCode(blockSel.Position, maxStabilityPos, byPlayer)) as BlockScaffolding;
         if (block.CanPlaceBlock(world, byPlayer, blockSel, ref failureCode))
         {
             block.DoPlaceBlock(world, byPlayer, blockSel, itemstack);
+            // TODO avaid update dispatcher, just do it instantly by hand
             world.BlockAccessor.TriggerNeighbourBlockUpdate(blockSel.Position);
             return true;
         }
@@ -57,7 +59,7 @@ internal class BlockScaffolding : Block
         if (byPlayer.Entity.Controls.ShiftKey) return false;
 
         // if not holding scaffolding -> normal behaviour
-        if (!byPlayer.InventoryManager.ActiveHotbarSlot?.Itemstack?.Block?.WildCardMatch("scaffolding-*-*") ?? true) return false;
+        if (!byPlayer.InventoryManager.ActiveHotbarSlot?.Itemstack?.Block?.WildCardMatch("scaffolding-*") ?? true) return false;
 
         // when rmb on top-side of scaffolding -> add scaffolding to player look direction
         if (blockSel.Face == BlockFacing.UP)
@@ -106,8 +108,9 @@ internal class BlockScaffolding : Block
 
         // place scaffolding and remove one from the players inventory
         string failureCode = "";
-        BlockSelection newBlockSelection = new(current_pos, BlockFacing.UP, this);
         var itemslot = byPlayer.InventoryManager.ActiveHotbarSlot;
+        BlockSelection newBlockSelection = new(current_pos, BlockFacing.UP, itemslot?.Itemstack?.Block);
+        world.Api.Logger.Chat(itemslot?.Itemstack?.Block.ToString());
         bool blockPlaced = TryPlaceBlock(world, byPlayer, itemslot?.Itemstack, newBlockSelection, ref failureCode);
         if (blockPlaced && byPlayer.WorldData.CurrentGameMode != EnumGameMode.Creative) {
             itemslot?.TakeOut(1);
@@ -240,18 +243,19 @@ internal class BlockScaffolding : Block
         base.OnBlockBroken(world, pos, byPlayer, dropQuantityMultiplier);
     }
 
-    private string GetTypeCode(BlockPos pos)
-    {
+    private string GetTopCode(BlockPos pos) {
         var topBlock = api.World.BlockAccessor.GetBlock(pos.UpCopy());
         bool hasTop = topBlock is BlockScaffolding || topBlock?.SideOpaque[5] == true;
 
+        return hasTop ? "none" : "top";
+    }
+
+    private string GetBotCode(BlockPos pos) {
         var botBlock = api.World.BlockAccessor.GetBlock(pos.DownCopy());
         bool hasBot = botBlock is BlockScaffolding || botBlock?.SideOpaque[5] == true;
 
-        if (hasTop && hasBot) return "plain";
-        else if (hasTop) return "bot";
-        else if (hasBot) return "top";
-        else return "tb";
+
+        return hasBot? "none" : "bot";
     }
 
     private string GetOrientationCode(BlockPos pos, BlockPos maxStabilityPos, IPlayer player)
@@ -282,17 +286,18 @@ internal class BlockScaffolding : Block
         };
     }
 
-    private AssetLocation GetCode(BlockPos pos, BlockPos maxStabilityPos, IPlayer player = null)
+    private AssetLocation GetCode(BlockPos pos, BlockPos maxStabilityPos = null, IPlayer player = null)
     {
-        return CodeWithParts(GetTypeCode(pos), GetOrientationCode(pos, maxStabilityPos, player));
+        return CodeWithParts(GetTopCode(pos), GetBotCode(pos), GetOrientationCode(pos, maxStabilityPos, player));
     }
 
+    // aka Top/Bot overlay, not wood/bamboo. Comes from older naming convention
     private void UpdateType(BlockPos pos)
     {
-        var block = api.World.BlockAccessor.GetBlock(pos);
+        var block = api.World.BlockAccessor.GetBlock(pos) as BlockScaffolding;
         if (block == null) return;
 
-        Block newBlock = api.World.GetBlock(block.CodeWithPart(GetTypeCode(pos), 1));
+        Block newBlock = api.World.GetBlock(block.GetCode(pos));
         if (newBlock == null) return;
         api.World.BlockAccessor.ExchangeBlock(newBlock.Id, pos);
     }
@@ -310,11 +315,11 @@ internal class BlockScaffolding : Block
 
     private void UpdateCode(BlockPos pos, IPlayer player = null)
     {
-        var block = api.World.BlockAccessor.GetBlock(pos);
+        var block = api.World.BlockAccessor.GetBlock(pos) as BlockScaffolding;
         if (block == null) return;
 
         var (_, maxStabilityPos) = GetMaxStability(pos);
-        Block newBlock = api.World.GetBlock(block.CodeWithParts(GetTypeCode(pos), GetOrientationCode(pos, maxStabilityPos, player)));
+        Block newBlock = api.World.GetBlock(block.GetCode(pos, maxStabilityPos, player));
         if (newBlock == null) return;
         api.World.BlockAccessor.ExchangeBlock(newBlock.Id, pos);
     }
