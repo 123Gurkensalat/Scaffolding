@@ -1,0 +1,14 @@
+{
+    "ingredientPattern": "BBB,BRB,B_B",
+    "ingredients": {
+        "B": { "type": "item", "code": "game:bamboostakes" },
+        "R": { "type": "item", "code": "game:rope" }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+        "type": "block",
+        "code": "scaffolding-bamboo-top-none-ns",
+        "quantity": 2
+    }
+}
