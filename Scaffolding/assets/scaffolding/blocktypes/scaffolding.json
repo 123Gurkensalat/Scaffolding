@@ -14,19 +14,11 @@
     "shapebytype": {
         "*-top-*-ns": { 
             "base": "block/scaffolding/plain", 
-            "overlays": [{ "base": "block/scaffolding/top2", "rotatey": 0 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }],
-            "alternates": [
-                { "overlays": [{ "base": "block/scaffolding/top2", "rotatey": 0 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }] },
-                { "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 0 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }] }
-            ]
+            "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 0 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }]
         },
         "*-top-*-we": { 
             "base": "block/scaffolding/plain", 
-            "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 90 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }],
-            "alternates": [
-                { "overlays": [{ "base": "block/scaffolding/top2", "rotatey": 90 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }] },
-                { "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 90 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }] }
-            ]
+            "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 90 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }]
         },
         "*-none-*-ns": { "base": "block/scaffolding/plain", "overlays": [ { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }] },
         "*-none-*-we": { "base": "block/scaffolding/plain", "overlays": [ { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }] }
