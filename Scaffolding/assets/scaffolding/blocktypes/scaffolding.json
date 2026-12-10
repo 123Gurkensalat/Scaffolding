@@ -8,23 +8,37 @@
         { "code": "hasbot", "states": ["none", "bot"] },
         { "code": "orientation", "states": ["ns", "we"] }
     ],
-    "creativeinventorybytype": {
-        "scaffolding-{type}-top-none-ns": { "general": ["*"] }
+    "creativeinventory": {
+        "general": ["*-top-none-ns"] 
     },
     "shapebytype": {
-        "*-ns": { "base": "block/scaffolding/plain", "rotatey": 0, "overlays": [{"base": "block/scaffolding/{hastop}"}, {"base": "block/scaffolding/{hasbot}"}] },
-        "*-we": { "base": "block/scaffolding/plain", "rotatey": 90, "overlays": [{"base": "block/scaffolding/{hastop}"}, {"base": "block/scaffolding/{hasbot}"}] }
+        "*-top-*-ns": { 
+            "base": "block/scaffolding/plain", 
+            "overlays": [{ "base": "block/scaffolding/top2", "rotatey": 0 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }],
+            "alternates": [
+                { "overlays": [{ "base": "block/scaffolding/top2", "rotatey": 0 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }] },
+                { "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 0 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }] }
+            ]
+        },
+        "*-top-*-we": { 
+            "base": "block/scaffolding/plain", 
+            "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 90 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }],
+            "alternates": [
+                { "overlays": [{ "base": "block/scaffolding/top2", "rotatey": 90 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }] },
+                { "overlays": [{ "base": "block/scaffolding/top3", "rotatey": 90 }, { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }] }
+            ]
+        },
+        "*-none-*-ns": { "base": "block/scaffolding/plain", "overlays": [ { "base": "block/scaffolding/{hasbot}", "rotatey": 0 }] },
+        "*-none-*-we": { "base": "block/scaffolding/plain", "overlays": [ { "base": "block/scaffolding/{hasbot}", "rotatey": 90 }] }
     },
-    "texturesbytype": {
+    "texturesbytype": { 
         "*-bamboo-*": {
-            "sticks": { "base":"game:block/wood/planks/generic"},
-            "planks": { "base":"game:block/wood/planks/generic"},
-            "rope": {"base":"game:block/locustnest/stalagmite/rope"}
+            "sticks": { "base":"game:block/wood/planks/bamboosmooth"},
+            "planks": { "base":"game:block/wood/planks/bamboosmooth"}
         },
         "*-wood-*": {
             "sticks": { "base":"game:block/wood/planks/generic"},
-            "planks": { "base":"game:block/wood/planks/generic"},
-            "rope": {"base":"game:block/locustnest/stalagmite/rope"}
+            "planks": { "base":"game:block/wood/planks/generic"}
         }
     },
     "blockmaterial": "Wood",
@@ -52,7 +66,7 @@
         "*": 0
     },
     "dropsbytype": {
-        "*-{type}-*": [ { "type": "block", "code": "scaffolding-{type}-top-none-ns", "quantity": { "avg": 1 }  } ]
+        "*": [ { "type": "block", "code": "scaffolding-{type}-top-none-ns", "quantity": { "avg": 1 }  } ]
     },
     "heldTpIdleAnimation": "holdbothhandslarge",
 	"heldRightReadyAnimation": "heldblockready",
